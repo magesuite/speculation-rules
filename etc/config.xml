@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <speculation_rules>
+            <general>
+                <is_enabled>0</is_enabled>
+                <configuration>
+<![CDATA[
+{
+    "prefetch": [
+        {
+            "where": {
+                "and": [
+                    { "not": { "selector_matches": "a[href*='/customer/account']" }},
+                    { "not": { "selector_matches": "a[href*='/checkout']" }},
+                    { "or": [
+                        { "selector_matches": ".cs-image-teaser__link" },
+                        { "selector_matches": ".cs-product-tile__name-link" },
+                        { "selector_matches": ".cs-product-tile__thumbnail-link" },
+                        { "selector_matches": ".cs-product-tile__container" },
+                        { "selector_matches": ".cs-offcanvas-navigation__link" },
+                        { "selector_matches": ".cs-navigation__link" },
+                        { "selector_matches": ".cs-footer-links__item a" },
+                        { "selector_matches": ".cs-brand-carousel__slide-link" }
+                    ]}
+                ]
+            },
+          "eagerness": "moderate"
+        }
+    ]
+}
+]]>
+                </configuration>
+            </general>
+        </speculation_rules>
+    </default>
+</config>
