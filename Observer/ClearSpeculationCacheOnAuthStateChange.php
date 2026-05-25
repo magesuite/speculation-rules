@@ -6,7 +6,7 @@ namespace MageSuite\SpeculationRules\Observer;
 
 class ClearSpeculationCacheOnAuthStateChange implements \Magento\Framework\Event\ObserverInterface
 {
-    protected const CLEAR_SITE_DATA_VALUE = '"prefetchCache", "prerenderCache", "executionContexts"';
+    protected const CLEAR_SITE_DATA_VALUE = '"prefetchCache", "prerenderCache"';
 
     public function __construct(
         protected \Magento\Framework\App\Response\Http $response,
